@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-113525-A00C-ZhanBlueCyclicOrderTable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "ed7681a48e2ef47cdc44936adb1a00cf21fb2995801cf9655568ab4d52fecc04",
+      "source": {
+        "revision": "a4fc4515d6152fd825428fa4a04916930fe36e2b",
+        "path": "README.md",
+        "sha256": "62889bfece300f707eff458a2d16fe2466f0e39010cac2eccdde99c7d00cde92",
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, table of blue cyclic orders, page 5",
+        "prior_credit": "Xingzhi Zhan compiled the table and described a hand check of its completeness in arXiv preprint 2612.14683, version 1."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each $t$ from $2$ to $6$, identify a cyclic order of the sites $0,1,\\dots,t-1$ with its set of consecutive pairs, and let the maps $i\\mapsto a+i$ and $i\\mapsto a-i$ modulo $t$ act on these sets. Then the words of the table for $t$ sites, namely $01$; $012$; $0123, 0132$; $01234, 01243, 01342, 02413$; and $012345, 012354, 012453, 012543, 013254, 013524, 013542, 014253, 014352, 014523, 015342, 024153$, list each site once, every cyclic order lies in the orbit of one listed word, distinct words have disjoint orbits, and the orbit sizes are the subscripts $1$; $1$; $1, 2$; $1, 5, 5, 1$; and $1, 6, 12, 3, 6, 6, 6, 6, 6, 2, 3, 3$. For $t$ from $3$ to $6$ the subscripts sum to $(t-1)!/2$.",
+          "title": "The table of relative cyclic orders in the proof for connectivity at most seven",
+          "value": "A formal check of the table removes one possible source of error in the case analysis behind Theorem 1."
+        },
+        "zh": {
+          "statement": "对每个 $t$（$2\\le t\\le 6$），把位点 $0,1,\\dots,t-1$ 的循环序等同于其相邻对的集合，并让模 $t$ 的映射 $i\\mapsto a+i$ 与 $i\\mapsto a-i$ 作用于这些集合。则表中 $t$ 个位点对应的词，即 $01$；$012$；$0123, 0132$；$01234, 01243, 01342, 02413$；以及 $012345, 012354, 012453, 012543, 013254, 013524, 013542, 014253, 014352, 014523, 015342, 024153$，每个位点恰出现一次，每个循环序都落在某个所列词的轨道中，不同的词轨道互不相交，且轨道大小依次为下标 $1$；$1$；$1, 2$；$1, 5, 5, 1$；以及 $1, 6, 12, 3, 6, 6, 6, 6, 6, 2, 3, 3$。当 $3\\le t\\le 6$ 时，下标之和为 $(t-1)!/2$。",
+          "title": "连通度至多为七的证明中相对循环序的表",
+          "value": "对该表的形式化检验排除了定理一情形分析中的一个可能错误来源。"
+        }
+      }
+    }
+  }
 }

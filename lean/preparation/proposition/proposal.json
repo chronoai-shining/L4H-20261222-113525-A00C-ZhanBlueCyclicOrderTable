@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The table lists the blue orders up to rotations and reflections of the red order.",
+      "id": "table",
+      "lean_fragment": "ZhanLongest.TableHolds 2 ZhanLongest.table2 ∧\n  ZhanLongest.TableHolds 3 ZhanLongest.table3 ∧\n  ZhanLongest.TableHolds 4 ZhanLongest.table4 ∧\n  ZhanLongest.TableHolds 5 ZhanLongest.table5 ∧\n  ZhanLongest.TableHolds 6 ZhanLongest.table6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$01234_1$, $01243_5$, $01342_5$, $02413_1$",
+      "id": "entries",
+      "lean_fragment": "def ZhanLongest.table5 : List (List (Fin 5) × ℕ) :=\n  [([0, 1, 2, 3, 4], 1), ([0, 1, 2, 4, 3], 5), ([0, 1, 3, 4, 2], 5), ([0, 2, 4, 1, 3], 1)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here is a way to check exhaustiveness by hand.",
+      "id": "exhaustive",
+      "lean_fragment": "∀ σ : Equiv.Perm (Fin t), ∃ e ∈ table,\n    ZhanLongest.cyclicPairs (List.ofFn σ) ∈ ZhanLongest.orbit e.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "different entries have distinct orbits",
+      "id": "distinct",
+      "lean_fragment": "table.Pairwise (fun e f => Disjoint (ZhanLongest.orbit e.1) (ZhanLongest.orbit f.1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its subscript is found by applying $i \\mapsto a + i$ and $i \\mapsto a - i$ and counting distinct edge sets.",
+      "id": "subscripts",
+      "lean_fragment": "∀ e ∈ table, (ZhanLongest.orbit e.1).card = e.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $t \\ge 3$ the subscripts sum to $(t-1)!/2$, as required.",
+      "id": "sums",
+      "lean_fragment": "(ZhanLongest.table3.map Prod.snd).sum = Nat.factorial 2 / 2 ∧\n  (ZhanLongest.table4.map Prod.snd).sum = Nat.factorial 3 / 2 ∧\n  (ZhanLongest.table5.map Prod.snd).sum = Nat.factorial 4 / 2 ∧\n  (ZhanLongest.table6.map Prod.snd).sum = Nat.factorial 5 / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a4fc4515d6152fd825428fa4a04916930fe36e2b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement transcribes the table for two to six sites and asserts that it lists every cyclic order once up to symmetry with the stated orbit sizes.",
+      "credit": "Table and hand check by Xingzhi Zhan in arXiv preprint 2612.14683, version 1.",
+      "motivation": "Does the case analysis in the proof of Theorem 1 cover every relative order of the common vertices?",
+      "statement": "For each $t$ from $2$ to $6$, identify a cyclic order of the sites $0,1,\\dots,t-1$ with its set of consecutive pairs, and let the maps $i\\mapsto a+i$ and $i\\mapsto a-i$ modulo $t$ act on these sets. Then the words of the table for $t$ sites, namely $01$; $012$; $0123, 0132$; $01234, 01243, 01342, 02413$; and $012345, 012354, 012453, 012543, 013254, 013524, 013542, 014253, 014352, 014523, 015342, 024153$, list each site once, every cyclic order lies in the orbit of one listed word, distinct words have disjoint orbits, and the orbit sizes are the subscripts $1$; $1$; $1, 2$; $1, 5, 5, 1$; and $1, 6, 12, 3, 6, 6, 6, 6, 6, 2, 3, 3$. For $t$ from $3$ to $6$ the subscripts sum to $(t-1)!/2$.",
+      "title": "The table of relative cyclic orders in the proof for connectivity at most seven"
+    },
+    "zh": {
+      "contribution": "Lean 命题转录了二至六个位点的表，并断言它在对称意义下恰好列出每个循环序一次，且轨道大小与下标一致。",
+      "credit": "该表及其人工检验方法出自詹兴致的 arXiv 预印本 2612.14683 第一版。",
+      "motivation": "定理一证明中的情形分析是否覆盖了公共顶点的所有相对顺序？",
+      "statement": "对每个 $t$（$2\\le t\\le 6$），把位点 $0,1,\\dots,t-1$ 的循环序等同于其相邻对的集合，并让模 $t$ 的映射 $i\\mapsto a+i$ 与 $i\\mapsto a-i$ 作用于这些集合。则表中 $t$ 个位点对应的词，即 $01$；$012$；$0123, 0132$；$01234, 01243, 01342, 02413$；以及 $012345, 012354, 012453, 012543, 013254, 013524, 013542, 014253, 014352, 014523, 015342, 024153$，每个位点恰出现一次，每个循环序都落在某个所列词的轨道中，不同的词轨道互不相交，且轨道大小依次为下标 $1$；$1$；$1, 2$；$1, 5, 5, 1$；以及 $1, 6, 12, 3, 6, 6, 6, 6, 6, 2, 3, 3$。当 $3\\le t\\le 6$ 时，下标之和为 $(t-1)!/2$。",
+      "title": "连通度至多为七的证明中相对循环序的表"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A00C-ZhanBlueCyclicOrderTable",
+  "review_scope": {
+    "boundary_cases": "For two sites the only cyclic order has a single consecutive pair, and the sum condition is stated only from three sites on, as in the source. The largest case has six sites and sixty cyclic orders.",
+    "correspondence": {
+      "conclusion": "For each $t$ from $2$ to $6$ the listed words cover every cyclic order up to the rotations and reflections, with disjoint orbits of the stated sizes, and for $t$ from $3$ to $6$ the subscripts sum to $(t-1)!/2$.",
+      "correspondence": "ZhanLongest.cyclicPairs records a word by its set of unordered consecutive pairs, read cyclically. ZhanLongest.orbit applies every map $i\\mapsto a+i$ and $i\\mapsto a-i$ modulo $t$, matching the normalization in the source. A permutation written out with List.ofFn is an arbitrary cyclic order of the sites. Each table row pairs a word with its subscript.",
+      "definitions": "ZhanLongest.relabel is $i\\mapsto a+i$ or $i\\mapsto a-i$ in Fin t. ZhanLongest.TableHolds states that each listed word lists every site once, that every cyclic order lies in some orbit, that orbits of distinct rows are disjoint and that each orbit has the size given by its row.",
+      "hypotheses": "None beyond the transcribed table.",
+      "reviewer": "site-review-yAJkaxb0FCd1DOItvd_vPv-DXrC2DRY5vuNtysTKf2c",
+      "scope": "The whole table on page 5 and the counting claims of the following paragraph. The exchange tables on pages 5 and 6 are steps of the proof of Theorem 1 and are covered by that point.",
+      "source_statement": "The table lists the blue orders up to rotations and reflections of the red order. Each subscript gives the number of unoriented labeled orders represented by that entry. For each $t \\ge 3$ the subscripts sum to $(t-1)!/2$, as required."
+    },
+    "dependencies": "Uses Mathlib lists, finsets, unordered pairs, permutations of Fin t and factorials.",
+    "domains": "Sites are labelled by Fin t for $t$ from two to six.",
+    "nonvacuity": "Every conjunct concerns a nonempty list of rows, and the covering conjunct quantifies over all permutations of the sites.",
+    "preparer": "site-publication-a4fc4515d6152fd825428fa4a04916930fe36e2b",
+    "reviewer": "site-review-yAJkaxb0FCd1DOItvd_vPv-DXrC2DRY5vuNtysTKf2c",
+    "source_sha256": "62889bfece300f707eff458a2d16fe2466f0e39010cac2eccdde99c7d00cde92",
+    "target_digest": "ed7681a48e2ef47cdc44936adb1a00cf21fb2995801cf9655568ab4d52fecc04"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingzhi Zhan"
+    ],
+    "locator": "Section 2, table of blue cyclic orders, page 5",
+    "path": "README.md",
+    "prior_credit": "Xingzhi Zhan compiled the table and described a hand check of its completeness in arXiv preprint 2612.14683, version 1.",
+    "revision": "a4fc4515d6152fd825428fa4a04916930fe36e2b",
+    "sha256": "62889bfece300f707eff458a2d16fe2466f0e39010cac2eccdde99c7d00cde92"
+  },
+  "source_digest": "62889bfece300f707eff458a2d16fe2466f0e39010cac2eccdde99c7d00cde92",
+  "sources": {
+    "README.md": {
+      "sha256": "62889bfece300f707eff458a2d16fe2466f0e39010cac2eccdde99c7d00cde92"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Sym.Sym2\nimport Mathlib.Data.Fintype.Perm\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Data.Nat.Factorial.Basic\n\n/-- The unordered pairs of consecutive entries of a word read cyclically. -/\ndef ZhanLongest.cyclicPairs {t : ℕ} (w : List (Fin t)) : Finset (Sym2 (Fin t)) :=\n  ((w.zip (w.rotate 1)).map fun p => s(p.1, p.2)).toFinset\n\n/-- The relabeling `i ↦ a + i` when `b` is true and `i ↦ a - i` otherwise, modulo `t`. -/\ndef ZhanLongest.relabel {t : ℕ} (a : Fin t) (b : Bool) (i : Fin t) : Fin t :=\n  if b then a + i else a - i\n\n/-- The unoriented labeled cyclic orders obtained from a word by rotations and reflections\nof the red order `0, 1, ..., t - 1`, each recorded by its set of consecutive pairs. -/\ndef ZhanLongest.orbit {t : ℕ} (w : List (Fin t)) : Finset (Finset (Sym2 (Fin t))) :=\n  (Finset.univ : Finset (Fin t × Bool)).image fun ab =>\n    (ZhanLongest.cyclicPairs w).image (Sym2.map (ZhanLongest.relabel ab.1 ab.2))\n\n/-- Each listed word lists every site once, every cyclic order of the sites lies in the orbit\nof a listed word, distinct entries have disjoint orbits and each subscript is the size of the\norbit of its word. -/\ndef ZhanLongest.TableHolds (t : ℕ) (table : List (List (Fin t) × ℕ)) : Prop :=\n  (∀ e ∈ table, e.1.Nodup ∧ e.1.length = t) ∧\n  (∀ σ : Equiv.Perm (Fin t), ∃ e ∈ table,\n    ZhanLongest.cyclicPairs (List.ofFn σ) ∈ ZhanLongest.orbit e.1) ∧\n  table.Pairwise (fun e f => Disjoint (ZhanLongest.orbit e.1) (ZhanLongest.orbit f.1)) ∧\n  (∀ e ∈ table, (ZhanLongest.orbit e.1).card = e.2)\n\n/-- The rows of the table for two through six sites. -/\ndef ZhanLongest.table2 : List (List (Fin 2) × ℕ) := [([0, 1], 1)]\ndef ZhanLongest.table3 : List (List (Fin 3) × ℕ) := [([0, 1, 2], 1)]\ndef ZhanLongest.table4 : List (List (Fin 4) × ℕ) := [([0, 1, 2, 3], 1), ([0, 1, 3, 2], 2)]\ndef ZhanLongest.table5 : List (List (Fin 5) × ℕ) :=\n  [([0, 1, 2, 3, 4], 1), ([0, 1, 2, 4, 3], 5), ([0, 1, 3, 4, 2], 5), ([0, 2, 4, 1, 3], 1)]\ndef ZhanLongest.table6 : List (List (Fin 6) × ℕ) :=\n  [([0, 1, 2, 3, 4, 5], 1), ([0, 1, 2, 3, 5, 4], 6), ([0, 1, 2, 4, 5, 3], 12),\n   ([0, 1, 2, 5, 4, 3], 3), ([0, 1, 3, 2, 5, 4], 6), ([0, 1, 3, 5, 2, 4], 6),\n   ([0, 1, 3, 5, 4, 2], 6), ([0, 1, 4, 2, 5, 3], 6), ([0, 1, 4, 3, 5, 2], 6),\n   ([0, 1, 4, 5, 2, 3], 2), ([0, 1, 5, 3, 4, 2], 3), ([0, 2, 4, 1, 5, 3], 3)]\n\ndef wishpool_target_prop : Prop :=\n  ZhanLongest.TableHolds 2 ZhanLongest.table2 ∧\n  ZhanLongest.TableHolds 3 ZhanLongest.table3 ∧\n  ZhanLongest.TableHolds 4 ZhanLongest.table4 ∧\n  ZhanLongest.TableHolds 5 ZhanLongest.table5 ∧\n  ZhanLongest.TableHolds 6 ZhanLongest.table6 ∧\n  (ZhanLongest.table3.map Prod.snd).sum = Nat.factorial 2 / 2 ∧\n  (ZhanLongest.table4.map Prod.snd).sum = Nat.factorial 3 / 2 ∧\n  (ZhanLongest.table5.map Prod.snd).sum = Nat.factorial 4 / 2 ∧\n  (ZhanLongest.table6.map Prod.snd).sum = Nat.factorial 5 / 2\n",
+    "state": "preparing",
+    "target_digest": "ed7681a48e2ef47cdc44936adb1a00cf21fb2995801cf9655568ab4d52fecc04"
+  },
+  "target_id": "proposition"
+}

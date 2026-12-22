@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "ed7681a48e2ef47cdc44936adb1a00cf21fb2995801cf9655568ab4d52fecc04",
-      "source": {
-        "revision": "a4fc4515d6152fd825428fa4a04916930fe36e2b",
-        "path": "README.md",
-        "sha256": "62889bfece300f707eff458a2d16fe2466f0e39010cac2eccdde99c7d00cde92",
-        "authors": [
-          "Xingzhi Zhan"
-        ],
-        "locator": "Section 2, table of blue cyclic orders, page 5",
-        "prior_credit": "Xingzhi Zhan compiled the table and described a hand check of its completeness in arXiv preprint 2612.14683, version 1."
-      },
       "reading": {
         "en": {
           "statement": "For each $t$ from $2$ to $6$, identify a cyclic order of the sites $0,1,\\dots,t-1$ with its set of consecutive pairs, and let the maps $i\\mapsto a+i$ and $i\\mapsto a-i$ modulo $t$ act on these sets. Then the words of the table for $t$ sites, namely $01$; $012$; $0123, 0132$; $01234, 01243, 01342, 02413$; and $012345, 012354, 012453, 012543, 013254, 013524, 013542, 014253, 014352, 014523, 015342, 024153$, list each site once, every cyclic order lies in the orbit of one listed word, distinct words have disjoint orbits, and the orbit sizes are the subscripts $1$; $1$; $1, 2$; $1, 5, 5, 1$; and $1, 6, 12, 3, 6, 6, 6, 6, 6, 2, 3, 3$. For $t$ from $3$ to $6$ the subscripts sum to $(t-1)!/2$.",
@@ -35,7 +23,43 @@
           "title": "连通度至多为七的证明中相对循环序的表",
           "value": "对该表的形式化检验排除了定理一情形分析中的一个可能错误来源。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For two sites the only cyclic order has a single consecutive pair, and the sum condition is stated only from three sites on, as in the source. The largest case has six sites and sixty cyclic orders.",
+        "correspondence": {
+          "conclusion": "For each $t$ from $2$ to $6$ the listed words cover every cyclic order up to the rotations and reflections, with disjoint orbits of the stated sizes, and for $t$ from $3$ to $6$ the subscripts sum to $(t-1)!/2$.",
+          "correspondence": "ZhanLongest.cyclicPairs records a word by its set of unordered consecutive pairs, read cyclically. ZhanLongest.orbit applies every map $i\\mapsto a+i$ and $i\\mapsto a-i$ modulo $t$, matching the normalization in the source. A permutation written out with List.ofFn is an arbitrary cyclic order of the sites. Each table row pairs a word with its subscript.",
+          "definitions": "ZhanLongest.relabel is $i\\mapsto a+i$ or $i\\mapsto a-i$ in Fin t. ZhanLongest.TableHolds states that each listed word lists every site once, that every cyclic order lies in some orbit, that orbits of distinct rows are disjoint and that each orbit has the size given by its row.",
+          "hypotheses": "None beyond the transcribed table.",
+          "reviewer": "site-review-yAJkaxb0FCd1DOItvd_vPv-DXrC2DRY5vuNtysTKf2c",
+          "scope": "The whole table on page 5 and the counting claims of the following paragraph. The exchange tables on pages 5 and 6 are steps of the proof of Theorem 1 and are covered by that point.",
+          "source_statement": "The table lists the blue orders up to rotations and reflections of the red order. Each subscript gives the number of unoriented labeled orders represented by that entry. For each $t \\ge 3$ the subscripts sum to $(t-1)!/2$, as required."
+        },
+        "dependencies": "Uses Mathlib lists, finsets, unordered pairs, permutations of Fin t and factorials.",
+        "domains": "Sites are labelled by Fin t for $t$ from two to six.",
+        "evidence": {
+          "audit_sha256": "1f5680836867cbd620f0007d95489530df539803b4955a95ce65cbc340077ae6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "55ffbbbfd8fa6fa7f0c8f17b4dd9dd8915e8c6e5b167b986d4ba0b2994e430ac"
+        },
+        "nonvacuity": "Every conjunct concerns a nonempty list of rows, and the covering conjunct quantifies over all permutations of the sites.",
+        "preparer": "site-publication-a4fc4515d6152fd825428fa4a04916930fe36e2b",
+        "reviewer": "site-review-yAJkaxb0FCd1DOItvd_vPv-DXrC2DRY5vuNtysTKf2c",
+        "source_sha256": "62889bfece300f707eff458a2d16fe2466f0e39010cac2eccdde99c7d00cde92",
+        "target_digest": "ed7681a48e2ef47cdc44936adb1a00cf21fb2995801cf9655568ab4d52fecc04"
+      },
+      "source": {
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, table of blue cyclic orders, page 5",
+        "path": "README.md",
+        "prior_credit": "Xingzhi Zhan compiled the table and described a hand check of its completeness in arXiv preprint 2612.14683, version 1.",
+        "revision": "a4fc4515d6152fd825428fa4a04916930fe36e2b",
+        "sha256": "62889bfece300f707eff458a2d16fe2466f0e39010cac2eccdde99c7d00cde92"
+      },
+      "state": "ready",
+      "target_digest": "ed7681a48e2ef47cdc44936adb1a00cf21fb2995801cf9655568ab4d52fecc04"
     }
   }
 }

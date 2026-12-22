@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At two sites there is a single pair and no half-factorial assertion.",
+      "clause": "table",
+      "conclusion": "Each orbit has its stated size, different rows are disjoint within each order, and their union exhausts the orders.",
+      "definitions": "Unordered consecutive pairs encode reversal and cyclic rotation. The two signs and all shifts act on the labels.",
+      "dependencies": "Taking the finite image counts orbits without counting stabilizer duplicates.",
+      "hypotheses": "Each listed word has the correct length and distinct entries in the finite site set.",
+      "nonvacuity": "The consecutive word itself represents an order at every tested size.",
+      "quantifiers": "All permutations at each of two through six sites occur in the coverage test.",
+      "scope_and_credit": "The classification and multiplicities follow the page five table of the assigned edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two sites there is a single pair and no half-factorial assertion.",
+      "clause": "entries",
+      "conclusion": "Each orbit has its stated size, different rows are disjoint within each order, and their union exhausts the orders.",
+      "definitions": "Unordered consecutive pairs encode reversal and cyclic rotation. The two signs and all shifts act on the labels.",
+      "dependencies": "Taking the finite image counts orbits without counting stabilizer duplicates.",
+      "hypotheses": "Each listed word has the correct length and distinct entries in the finite site set.",
+      "nonvacuity": "The consecutive word itself represents an order at every tested size.",
+      "quantifiers": "All permutations at each of two through six sites occur in the coverage test.",
+      "scope_and_credit": "The classification and multiplicities follow the page five table of the assigned edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two sites there is a single pair and no half-factorial assertion.",
+      "clause": "exhaustive",
+      "conclusion": "Each orbit has its stated size, different rows are disjoint within each order, and their union exhausts the orders.",
+      "definitions": "Unordered consecutive pairs encode reversal and cyclic rotation. The two signs and all shifts act on the labels.",
+      "dependencies": "Taking the finite image counts orbits without counting stabilizer duplicates.",
+      "hypotheses": "Each listed word has the correct length and distinct entries in the finite site set.",
+      "nonvacuity": "The consecutive word itself represents an order at every tested size.",
+      "quantifiers": "All permutations at each of two through six sites occur in the coverage test.",
+      "scope_and_credit": "The classification and multiplicities follow the page five table of the assigned edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two sites there is a single pair and no half-factorial assertion.",
+      "clause": "distinct",
+      "conclusion": "Each orbit has its stated size, different rows are disjoint within each order, and their union exhausts the orders.",
+      "definitions": "Unordered consecutive pairs encode reversal and cyclic rotation. The two signs and all shifts act on the labels.",
+      "dependencies": "Taking the finite image counts orbits without counting stabilizer duplicates.",
+      "hypotheses": "Each listed word has the correct length and distinct entries in the finite site set.",
+      "nonvacuity": "The consecutive word itself represents an order at every tested size.",
+      "quantifiers": "All permutations at each of two through six sites occur in the coverage test.",
+      "scope_and_credit": "The classification and multiplicities follow the page five table of the assigned edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two sites there is a single pair and no half-factorial assertion.",
+      "clause": "subscripts",
+      "conclusion": "Each orbit has its stated size, different rows are disjoint within each order, and their union exhausts the orders.",
+      "definitions": "Unordered consecutive pairs encode reversal and cyclic rotation. The two signs and all shifts act on the labels.",
+      "dependencies": "Taking the finite image counts orbits without counting stabilizer duplicates.",
+      "hypotheses": "Each listed word has the correct length and distinct entries in the finite site set.",
+      "nonvacuity": "The consecutive word itself represents an order at every tested size.",
+      "quantifiers": "All permutations at each of two through six sites occur in the coverage test.",
+      "scope_and_credit": "The classification and multiplicities follow the page five table of the assigned edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two sites there is a single pair and no half-factorial assertion.",
+      "clause": "sums",
+      "conclusion": "Each orbit has its stated size, different rows are disjoint within each order, and their union exhausts the orders.",
+      "definitions": "Unordered consecutive pairs encode reversal and cyclic rotation. The two signs and all shifts act on the labels.",
+      "dependencies": "Taking the finite image counts orbits without counting stabilizer duplicates.",
+      "hypotheses": "Each listed word has the correct length and distinct entries in the finite site set.",
+      "nonvacuity": "The consecutive word itself represents an order at every tested size.",
+      "quantifiers": "All permutations at each of two through six sites occur in the coverage test.",
+      "scope_and_credit": "The classification and multiplicities follow the page five table of the assigned edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "55ffbbbfd8fa6fa7f0c8f17b4dd9dd8915e8c6e5b167b986d4ba0b2994e430ac",
+  "repository": "lean4human/L4H-20261222-113525-A00C-ZhanBlueCyclicOrderTable",
+  "reviewer_operation": "site-review-yAJkaxb0FCd1DOItvd_vPv-DXrC2DRY5vuNtysTKf2c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All permutations at each of two through six sites occur in the coverage test. Unordered consecutive pairs encode reversal and cyclic rotation. The two signs and all shifts act on the labels. Each listed word has the correct length and distinct entries in the finite site set. Each orbit has its stated size, different rows are disjoint within each order, and their union exhausts the orders.",
+  "source_digest": "62889bfece300f707eff458a2d16fe2466f0e39010cac2eccdde99c7d00cde92",
+  "target_id": "proposition"
+}
